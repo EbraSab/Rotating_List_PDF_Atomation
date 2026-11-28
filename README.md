@@ -1,44 +1,48 @@
-# Quran Parts PDF Generator
+# Daily Staff Rotation PDF Generator
 
-This tool creates beautiful PDF schedules for assigning 30 people to daily Quran recitation parts (called "Juz'"). It automatically rotates names daily starting from a set date, so everyone gets a fair turn. Perfect for mosques, study groups, or family Quran schedules!
+This tool creates clean, printable PDF schedules for assigning 30 employees to daily workplace duties or task groups. It automatically rotates names each day from a set start date, giving every team member a fair and predictable turn.
+
+Perfect for offices, retail stores, restaurants, warehouses, clinics, and other businesses that need recurring daily assignments.
 
 ## ✨ Key Features
 
-- **Automatic Rotation**: Names rotate daily based on days since start date (Aug 16, 2025)
-- **Dual Column Layout**: Shows Juz' 1-15 (right side) and 16-30 (left side) in one table
-- **Date Range Generation**: Create PDFs for multiple days at once
-- **Full Customization**: Edit names, pick any colors, preview any date
-- **Persistent Names**: Names auto-save to `names.txt` so you never lose your list
-- **Professional PDFs**: Date headers with weekdays, alternating row colors
-- **Arabic Support Toggle**: Optional Arabic text rendering (right-to-left)
+- **Automatic Rotation**: Employee names rotate daily based on the number of days since the start date (August 16, 2025)
+- **Dual Column Layout**: Shows assignments 1–15 on the right side and 16–30 on the left side in one table
+- **Date Range Generation**: Create PDF schedules for multiple days at once
+- **Full Customization**: Edit employee names, choose colors, and preview any date
+- **Persistent Names**: Names are automatically saved to `names.txt`, so your team list is never lost
+- **Professional PDFs**: Date headers include weekdays, with alternating row colors for easy reading
+- **Arabic Support Toggle**: Optional Arabic text rendering with right-to-left display
 
+## 🌐 Arabic Mode — When to Use It
 
-## 🌐 Arabic Mode - When to Use It
+Enable Arabic support when:
 
-**Enable Arabic support when:**
+- Your employee names are written in Arabic, such as نهال, محمد, or طيبة
+- You need proper right-to-left text display
+- You want headers such as “رقم المهمة | الاسم” instead of “Task # | Name”
 
-- Using Arabic names (نهال, محمد, طيبة, etc.)
-- Need proper right-to-left text display
-- Headers like "رقم الجزء | الاسم" instead of "Part \# | Name"
-
-**Install extra dependencies:**
+Install the additional dependencies:
 
 ```bash
 pip install arabic-reshaper python-bidi
 ```
 
-**Toggle in code:** Set `USE_ARABIC = True` at the top of any version
+To enable it, set this at the top of the code:
+
+```python
+USE_ARABIC = True
+```
+
+Set it to `False` for English-only schedules.
 
 ## 📱 How It Works
 
-```
-1. Enter start date → Names rotate based on days since Aug 16, 2025
-2. Preview any date → See exact name order for that day
-3. Edit names → Changes save automatically
-4. Pick colors → Every element customizable
-5. Generate → PDFs save to Desktop/Parts folder as MM-DD.pdf
-```
-
+1. Enter a start date; employee names rotate based on the number of days since August 16, 2025.
+2. Preview any date to see the exact employee order for that day.
+3. Edit employee names; changes save automatically.
+4. Choose colors for the schedule.
+5. Generate the PDF; files are saved to `Desktop/Parts` using the `MM-DD.pdf` naming format.
 
 ## 🛠️ Versions Comparison
 
@@ -48,89 +52,97 @@ pip install arabic-reshaper python-bidi
 | [v2](Rotating_List_v2.py) | Tkinter GUI | Fully customizable | Optional | Date range, name editing |
 | [v3](Rotating_List_v3.py) | Modern CustomTkinter | Color wheel picker | Optional | Weekday headers |
 
-## 🚀 Quick Start (v3 - Recommended)
+## 🚀 Quick Start (v3 — Recommended)
 
-1. **Basic install** (English only):
+1. Install the basic requirements:
+
 ```bash
 pip install fpdf2 customtkinter
 ```
 
-2. **Full install** (English + Arabic):
+2. For English and Arabic support, install:
+
 ```bash
 pip install fpdf2 customtkinter arabic-reshaper python-bidi
 ```
 
-3. **Run**:
+3. Run the application:
+
 ```bash
 python v3.py
 ```
 
-4. **Enable Arabic** (in any version):
+4. Enable Arabic support by setting:
+
 ```python
-# At the top of the file
-USE_ARABIC = True  # Set False for English only
+USE_ARABIC = True
 ```
 
-5. **Default names** (mix Arabic/English - editable):
-```
+5. Default employee names are editable and can be a mix of English and Arabic:
+
+```python
 English: ["Nathan", "Michael", "Taylor", "Jessica", "Alex", ...]
 Arabic:  ["نهال", "محمد", "طيبة", "تسنيم", "الاء", ...]
 ```
 
-
 ## 🎨 Customization
 
-- **Dates**: Set start/end dates (YYYY/MM/DD format)
-- **Colors**: 8 customizable elements (headers, row backgrounds, numbers, borders)
-- **Language**: English or Arabic headers/names (toggle `USE_ARABIC`)
-- **Font**: Windows fonts (MAJALLA.TTF for Arabic, Arial for English)
-- **Output**: Desktop/Parts folder with daily PDFs
-
+- **Dates**: Set start and end dates using `YYYY/MM/DD` format
+- **Colors**: Customize 8 elements, including headers, row backgrounds, numbers, and borders
+- **Language**: Use English or Arabic headers and employee names through the `USE_ARABIC` toggle
+- **Font**: Uses Windows fonts, including `MAJALLA.TTF` for Arabic and Arial for English
+- **Output**: Saves daily PDFs to the `Desktop/Parts` folder
 
 ## 📁 Files Structure
 
-```
+```text
 Parts/
-├── 08-16.pdf          # Daily PDFs (MM-DD format)
-├── names.txt          # Your custom name list (auto-saved)
-├── v1.py              # Basic CLI (English/Arabic toggle)
-├── v2.py              # Tkinter GUI (English/Arabic toggle)  
-└── v3.py              # Modern CustomTkinter (English/Arabic toggle)
+├── 08-16.pdf          # Daily PDF schedules, named MM-DD
+├── names.txt          # Your saved employee-name list
+├── v1.py              # Basic command-line version
+├── v2.py              # Tkinter GUI version
+└── v3.py              # Modern CustomTkinter GUI version
 ```
-
 
 ## 💡 Example Output
 
 **English Mode:**
 
-```
+```text
 2025/08/16 Friday
-Part # | Name     | Part # | Name
+Task # | Name     | Task # | Name
 16     | Sophia   | 1      | Nathan
 17     | Russell  | 2      | Michael
 ```
 
 **Arabic Mode:**
 
-```
+```text
 2025/08/16 الجمعة
-رقم الجزء | الاسم    | رقم الجزء | الاسم
-16        | شيماء   | 1         | نهال
-17        | رسل     | 2         | محمد
+رقم المهمة | الاسم    | رقم المهمة | الاسم
+16         | شيماء   | 1          | نهال
+17         | رسل     | 2          | محمد
 ```
-
 
 ## 🔧 Requirements
 
-**Core:** `fpdf2`, `customtkinter`
-**Arabic (optional):** `arabic-reshaper`, `python-bidi`
+**Core requirements:**
+
+```bash
+pip install fpdf2 customtkinter
+```
+
+**Optional Arabic support:**
+
+```bash
+pip install arabic-reshaper python-bidi
+```
 
 ## 🙌 Contributing
 
-1. Fork the repo
-2. Toggle `USE_ARABIC` for your language needs
-3. Add fonts, export formats, or improvements
-4. Submit pull request!
+1. Fork the repository.
+2. Toggle `USE_ARABIC` for your language needs.
+3. Add fonts, export formats, or new scheduling features.
+4. Submit a pull request.
 
-**Easy scheduling for any language - English or Arabic!**
-
+**Easy daily staff-rotation scheduling for any workplace — English or Arabic!**
